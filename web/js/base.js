@@ -40,16 +40,16 @@ function doOnLoad() {
     customAudio.addEventListener('timeupdate', () => {
         timeline.value = customAudio.currentTime;
         currentTimeDisplay.textContent = formatTime(customAudio.currentTime);
-        if (Math.floor(customAudio.duration) === Math.floor(customAudio.currentTime)) {
-            // Not 100% sure about this. The test above runs hundreds of times.
-            ting();
-        }
+        //if (Math.floor(customAudio.duration) === Math.floor(customAudio.currentTime)) {
+        //    // Not 100% sure about this. The test above runs hundreds of times.
+        //    ting();
+        //}
     });
     // Do next thing after playing. Depends on loop mode setting.
     customAudio.addEventListener('ended', () => {
         // Create and configure the new audio instance
-        ting();
-        console.log(audioPlayer.sFileUrlBase + "oof.mov ");
+        // ting();
+        //console.log(audioPlayer.sFileUrlBase + "oof.mov ");
         if (userPrefs.data.iLoopMode === LOOP_ALL) {
             trackList.doGoNextRow();
             playPauseBtn.click();
@@ -111,6 +111,11 @@ function formatTime(seconds) {
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 }
 function togglePlay() {
+//    if (iCurrentTime !== null) {
+//        try {
+//            customAudio.currentTime = iCurrentTime;
+//        } catch (e) {}
+//    }
     if (customAudio.paused) {
         customAudio.loop = userPrefs.data.iLoopMode === LOOP_ONCE;
         let iSecsReal = Math.round(customAudio.duration);
@@ -132,9 +137,11 @@ function togglePlay() {
 const audioPlayer = {
     sFileUrlBase: "audio/",
     init: function() {
+
+debugger;
         let trCurrent = null;
         if ((typeof userPrefs.data.iLoopMode === "undefined") || (userPrefs.data.iLoopMode === null)) {
-            userPrefs.set("iLoopMode", 0);
+            userPrefs.set("iLoopMode", 2);
         }
         // Assume you can find the target tr. It may not exist...
         trCurrent = document.querySelector("#tr_" + userPrefs.data.sCurrentId); // tr_
@@ -154,9 +161,10 @@ const audioPlayer = {
             togglePlay();
         }
 //        trackCurr = trackList.dict[sId];
-        trackCurr = trackList.dict[sId.split("_")[1]];
-        trackTitle.innerHTML = trackCurr.sName;
+        trackCurr = trackList.dict[removeTr(sId)];
+        trackTitle.innerHTML = "<i>Act:</i>" + trackCurr.sAct + " <i>Scene:</i>" + trackCurr.sScene + " <i>-</i> <b>" + trackCurr.sName + "</b>";
         customAudio.src = this.sFileUrlBase + trackCurr.sFile;
+        customAudio.currentTime = 0;
     },
     doClickLoopButton: function(uiSrc) {
         userPrefs.set("iLoopMode", (++userPrefs.data.iLoopMode % 3));
@@ -185,6 +193,9 @@ const trackList = {
 //            oAF.sName = aMeta[0];
 //            oAF.sVoices = aMeta[1];
 //            oAF.secs = aMeta[2];
+
+            oAF.sAct = Math.floor(oAF.id / 100);
+            oAF.sScene = String(oAF.id % 100).padStart(2, '0');
             oAF.ix = ixAF;
             this.dict[oAF.id] = oAF;
             x.push(oAF.sVoices);
@@ -196,17 +207,14 @@ const trackList = {
         let sOut = "<table>";
         for (let ixAF = 0; ixAF < this.data.length; ixAF++) {
             let oAF = this.data[ixAF];
-//            let sFlat = oAF.id;
-//            let sTimePretty = "&nbsp;";
-//            if (oAF.secs !== null) {
-//                sTimePretty = formatTime(oAF.secs);
-//            }
             let sRankPretty = "&nbsp;";
-            asRank = ["<i>(ignore)</i>", "&nbsp;", "Core"];
+            asRank = ["&nbsp;", "<i>&starf;</i>", "<b>&starf;</b>"];
             if (oAF.iRank !== null) {
                 sRankPretty = asRank[oAF.iRank];
             }
+            let sActScene = oAF.sAct + "<i>/</i>" + oAF.sScene;
             sOut += "<tr onclick=\"trackList.doRowClick(this);\" ondblclick=\"trackList.doRowClick(this);togglePlay();\" id=\"tr_" + oAF.id + "\">";
+            sOut += "<td>" + sActScene + "</td>";
             sOut += "<td>" + oAF.sVoices + "</td>";
             sOut += "<td>" + oAF.sName + "</td>";
             sOut += "<td>" + oAF.sContext + "</td>";
@@ -216,13 +224,12 @@ const trackList = {
         }
         sOut += "</table>";
         this.uiWrapper.innerHTML = sOut;
-        //this.uiWrapper.innerHTML = "<pre>" + x + "</pre>";
     },
     state: {
         uiTrCurr: null
     },
     setCurrentId: function(sId) {
-        userPrefs.set("sCurrentId", sId);
+        userPrefs.set("sCurrentId", removeTr(sId));
     },
     getCurrentId: function() {
         if (!userPrefs.data.hasOwnProperty("sCurrentId")) {
@@ -248,7 +255,8 @@ const trackList = {
             oTrackNext = trackListData[0];
         } else {
             try {
-                let ixTrackNext = ((this.dict[userPrefs.data.sCurrentId].ix + iDirection) % trackListData.length);
+                let vId = removeTr(userPrefs.data.sCurrentId);
+                let ixTrackNext = ((this.dict[vId].ix + iDirection) % trackListData.length);
                 oTrackNext = trackListData[ixTrackNext];
             } catch (e) {
                 oTrackNext = trackListData[0];
@@ -256,16 +264,22 @@ const trackList = {
         }
         // Get the new one.
         let isWasPlaying = !customAudio.paused;
-        uiNext = document.querySelector("#" + oTrackNext.id)
+        uiNext = document.querySelector("#tr_" + oTrackNext.id)
         this.doRowClick(uiNext);
         if (isWasPlaying) {
             togglePlay(); // Will only start play. Newly set track is always stopped when selected.
         }
     }
 }
+function removeTr(sRaw) {
+    if (!sRaw.startsWith("tr_")) {
+        return sRaw;
+    }
+    return sRaw.split("_")[1];
+}
 const userPrefs = {
     data: {
-        iLoopMode: 0,
+        iLoopMode: 2,
         sCurrentId: null
     },
     init: function() {

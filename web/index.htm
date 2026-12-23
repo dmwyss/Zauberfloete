@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="img/favicon.png">
-<title>Farsi Audio</title>
+<title>Die Zauberflöte</title>
 <link rel="stylesheet" type="text/css" href="css/base.css" />
 <script type="text/javascript" src="js/util.localStore.js"></script>
 <!--<script type="text/javascript" src="data/aaMeta.js"></script>-->
@@ -16,7 +16,8 @@
 
 <div class="audioPlayer XXXglowOn">
   <!-- Verstecktes Audio-Element -->
-  <audio id="custom-audio" src="" onended="beep"></audio>
+<!--  <audio id="custom-audio" src="" onended="beep"></audio>-->
+  <audio id="custom-audio" src=""></audio>
 
   <div id="loopButton" onclick="audioPlayer.doClickLoopButton(this);">
     <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -62,32 +63,71 @@
 
 </div><!-- end audioPlayer -->
 
+<div id="summary">
+
+  <h2>Die Zauberflöte - The Magic Flute - K. 620</h2>
+  <p class="subtitle">A Brief History and Overview of Wolfgang Amadeus Mozart’s Final Opera</p>
+  <p>Composed by Wolfgang Amadeus Mozart (1791) &bull; Libretto by Emanuel Schikaneder</p>
+
+  <h2>Overview</h2>
+  <ul>
+    <li><strong>Format:</strong> <em>The Magic Flute</em> is a two-act <em>Singspiel</em>—a popular German-language theatrical form that blends sung musical numbers with spoken dialogue.</li>
+    <li><strong>Creators:</strong> Wolfgang Amadeus Mozart composed the music, while actor and impresario Emanuel Schikaneder wrote the libretto (dialog) and originated the comic role of Papageno.</li>
+    <li><strong>Musical Range:</strong> The score spans an extraordinary variety of styles, pairing lighthearted folk songs with solemn hymns and the Queen of the Night’s famously demanding coloratura arias.</li>
+    <li><strong>Fun Fact:</strong> The Magic Flute has been performed - nearly continuously - for 230+ years.</li>
+  </ul>
+  <h2>Historical Background</h2>
+  <ul>
+    <li><strong>Premiere:</strong> The opera debuted on September 30, 1791, at the suburban Freihaus-Theater auf der Wieden in Vienna, with Mozart conducting from the pit.</li>
+    <li><strong>Popular Audience:</strong> Unlike Mozart’s Italian operas written for aristocratic courts, this production targeted middle- and working-class Viennese theatergoers with elaborate stage machinery and fairy-tale spectacle.</li>
+    <li><strong>Masonic Influence:</strong> Both Mozart and Schikaneder were Freemasons, and the story incorporates Enlightenment ideals alongside Masonic symbols such as the number three, trials of initiation, and the triumph of light over darkness.</li>
+    <li><strong>Final Triumph:</strong> The opera was an immediate commercial hit, running for hundreds of performances, though Mozart died just over two months after the premiere on December 5, 1791.</li>
+
+    <li><strong>K (Köchel) 620:</strong> Indicates that The Magic Flute was the 620th catalogued piece in Mozart's output—written in 1791, the final year of his life (his famous Requiem, his final work, is K. 626).
+
+
+  </ul>
+  <h2>Plot Summary</h2>
+  <ul>
+    <li><strong>The Quest:</strong> Prince Tamino is rescued from a serpent by three attendants of the Queen of the Night, who convinces him to rescue her daughter, Pamina, from the high priest Sarastro.</li>
+    <li><strong>Magic Instruments:</strong> Tamino receives a magic flute and is accompanied by the bird-catcher Papageno, who carries a set of enchanted bells to protect them on their journey.</li>
+    <li><strong>Shifting Loyalties:</strong> Upon reaching Sarastro’s temple, Tamino discovers that Sarastro is actually a wise, benevolent ruler protecting Pamina from her vengeful mother’s dark influence.</li>
+    <li><strong>Trials and Resolution:</strong> Tamino and Pamina undergo trials of silence, fire, and water to achieve enlightenment and unite in love, while Papageno finds his ideal match in Papagena and the Queen of the Night is vanquished.</li>
+  </ul>
+</div>
+
+
+
+
+
 <table id="translations">
   <thead>
-    <tr><th>Original</th><th>English</th></tr>
+    <tr><th>Original</th><th>English</th><th>Notes</th></tr>
   </thead>
   <tbody>
-    <tr class="sub"><td>Main Characters</td><td>&nbsp;</td></tr>
-    <tr><td>Königin der Nacht</td><td>Queen Of The Night</td></tr>
-    <tr><td>Pamina</td><td>Daughter of the Queen</td></tr>
-    <tr><td>Tamino</td><td>Prince from another land</td></tr>
-    <tr><td>Papageno</td><td>Parrot man<br/>(old Farsi word "babghaa" = parrot)</td></tr>
-    <tr><td>Papagena</td><td>Parrot woman</td></tr>
-    <tr><td>Sarastro</td><td>High priest (from "Zartosht")</td></tr>
-    <tr class="sub"><td>Other Voices</td><td>&nbsp;</td></tr>
-    <tr><td>Chor</td><td>Choir</td></tr>
-    <tr><td>Chor der Priester</td><td>Choir of priests</td></tr>
-    <tr><td>Die Sklaven</td><td>The slaves</td></tr>
-    <tr><td>Die drei Damen</td><td>The three women</td></tr>
-    <tr><td>Die drei Knaben</td><td>The three young men</td></tr>
-    <tr><td>Instrumentalstück</td><td>Instrumental</td></tr>
-    <tr><td>Monostatos</td><td>Boss of the slaves</td></tr>
-    <tr><td>Priester</td><td>Priests</td></tr>
-    <tr><td>Sprecher</td><td>Narator/Speaker</td></tr>
-    <tr><td>Zwei Geharnischte Männer</td><td>Two knights (armoured men)</td></tr>
-    <tr><td>Zwei Priester</td><td>Two priests</td></tr>
+    <tr class="sub"><td>Main Characters</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    <tr><td>Königin der Nacht</td><td>Queen Of The Night</td><td>Sung by the prima donna (&quot;diva&quot;). Usually sung by a <br/>famous singer because of the very difficult <br/>coloratura - elaborate, ornamental vocal acrobatics.</td></tr>
+    <tr><td>Pamina</td><td>Daughter of the Queen</td><td>Second voice. Usually sung by an upcoming star.</td></tr>
+    <tr><td>Tamino</td><td>Prince from another land</td><td>Main male voice. Singer chosen for clarity and voice-range.</td></tr>
+    <tr><td>Papageno</td><td>Parrot man<br/>(old Farsi word "babghaa" = parrot)</td><td>Singer needs to be funny and very clear because<br/>he tells a lot of the story.</td></tr>
+    <tr><td>Papagena</td><td>Parrot woman</td><td>Also versatile voice.</td></tr>
+    <tr><td>Sarastro</td><td>High priest (from "Zartosht")</td><td>Deepest voice. Either bass or low-base voice.<br/>Usually a mature, famous singer.</td></tr>
+    <tr class="sub"><td>Other Voices / Instruments</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    <tr><td>Chor</td><td>Choir</td><td>&nbsp;</td></tr>
+    <tr><td>Chor der Priester</td><td>Choir of priests</td><td>&nbsp;</td></tr>
+    <tr><td>Die Sklaven</td><td>The slaves</td><td>&nbsp;</td></tr>
+    <tr><td>Die drei Damen</td><td>The three women</td><td>&nbsp;</td></tr>
+    <tr><td>Die drei Knaben</td><td>The three young men</td><td>&nbsp;</td></tr>
+    <tr><td>Instrumentalstück</td><td>Instrumental</td><td>&nbsp;</td></tr>
+    <tr><td>Monostatos</td><td>Boss of the slaves</td><td>&nbsp;</td></tr>
+    <tr><td>Priester</td><td>Priests</td><td>&nbsp;</td></tr>
+    <tr><td>Sprecher</td><td>Narator/Speaker</td><td>&nbsp;</td></tr>
+    <tr><td>Zwei Geharnischte Männer</td><td>Two knights (armoured men)</td><td>&nbsp;</td></tr>
+    <tr><td>Zwei Priester</td><td>Two priests</td><td>&nbsp;</td></tr>
   </tbody>
 </table>
 
+<br/>
+<br/>
 </body>
 </html>
