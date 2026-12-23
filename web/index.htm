@@ -1,1 +1,93 @@
-<html></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/x-icon" href="img/favicon.png">
+<title>Farsi Audio</title>
+<link rel="stylesheet" type="text/css" href="css/base.css" />
+<script type="text/javascript" src="js/util.localStore.js"></script>
+<!--<script type="text/javascript" src="data/aaMeta.js"></script>-->
+<script type="text/javascript" src="data/trackListData.js"></script>
+<script type="text/javascript" src="js/base.js"></script>
+</head>
+<body onload="doOnLoad();">
+
+
+
+<div class="audioPlayer XXXglowOn">
+  <!-- Verstecktes Audio-Element -->
+  <audio id="custom-audio" src="" onended="beep"></audio>
+
+  <div id="loopButton" onclick="audioPlayer.doClickLoopButton(this);">
+    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top arrow/path moving right -->
+      <polyline points="17 1 21 5 17 9" />
+      <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+      <!-- Bottom arrow/path moving left -->
+      <polyline points="7 23 3 19 7 15" />
+      <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+    </svg>
+    <div class="cardinality">1</div>
+  </div>
+
+  <!-- 1. Track-Titel (Jetzt oben) -->
+  <div class="track-info">
+    <h3 id="track-title" class="track-title">vocab_01.mp3</h3>
+  </div>
+
+  <!-- 2. Zeitleiste & Zeitanzeige (Mittig) -->
+  <div class="timeline-container">
+    <input type="range" id="timeline" value="0" min="0" step="0.1">
+    <div class="time-display">
+      <span id="current-time">00:00</span>
+      <!-- span>/</span -->
+      <span id="duration-time">00:00</span>
+    </div>
+  </div>
+
+  <!-- 3. Steuerungs-Buttons (Jetzt unten) -->
+  <div class="controls">
+    <button id="btn-back" class="control-btn" title="10s zurück (Pfeiltaste links)">
+      <svg viewBox="0 0 24 24"><path d="M12.5 19.5l-8.5-7.5 8.5-7.5v15zm8.5 0l-8.5-7.5 8.5-7.5v15z"/></svg>
+    </button>
+    <button id="btn-play-pause" class="control-btn play-main" title="Wiedergabe / Pause (Leertaste)">
+      <svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button id="btn-forward" class="control-btn" title="10s vor (Pfeiltaste rechts)">
+      <svg viewBox="0 0 24 24"><path d="M11.5 4.5l8.5 7.5-8.5 7.5v-15zm-8.5 0l8.5 7.5-8.5 7.5v-15z"/></svg>
+    </button>
+  </div>
+
+  <div id="trackList"></div>
+
+</div><!-- end audioPlayer -->
+
+<table id="translations">
+  <thead>
+    <tr><th>Original</th><th>English</th></tr>
+  </thead>
+  <tbody>
+    <tr class="sub"><td>Main Characters</td><td>&nbsp;</td></tr>
+    <tr><td>Königin der Nacht</td><td>Queen Of The Night</td></tr>
+    <tr><td>Pamina</td><td>Daughter of the Queen</td></tr>
+    <tr><td>Tamino</td><td>Prince from another land</td></tr>
+    <tr><td>Papageno</td><td>Parrot man<br/>(old Farsi word "babghaa" = parrot)</td></tr>
+    <tr><td>Papagena</td><td>Parrot woman</td></tr>
+    <tr><td>Sarastro</td><td>High priest (from "Zartosht")</td></tr>
+    <tr class="sub"><td>Other Voices</td><td>&nbsp;</td></tr>
+    <tr><td>Chor</td><td>Choir</td></tr>
+    <tr><td>Chor der Priester</td><td>Choir of priests</td></tr>
+    <tr><td>Die Sklaven</td><td>The slaves</td></tr>
+    <tr><td>Die drei Damen</td><td>The three women</td></tr>
+    <tr><td>Die drei Knaben</td><td>The three young men</td></tr>
+    <tr><td>Instrumentalstück</td><td>Instrumental</td></tr>
+    <tr><td>Monostatos</td><td>Boss of the slaves</td></tr>
+    <tr><td>Priester</td><td>Priests</td></tr>
+    <tr><td>Sprecher</td><td>Narator/Speaker</td></tr>
+    <tr><td>Zwei Geharnischte Männer</td><td>Two knights (armoured men)</td></tr>
+    <tr><td>Zwei Priester</td><td>Two priests</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

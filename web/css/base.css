@@ -1,0 +1,215 @@
+:root {
+    --color-bg: #262d36;
+    --color-bg-card: #1c2128;
+    --color-accent: #00bcd4;
+    --color-text: #FFF;
+    --color-hilite: #FFF1;
+    --color-text-muted: #b3b3b3;
+    --width-audioPlayer: 900px;
+    --color-bad: #F08;
+    --color-grey-muted-full: #49525c;
+}
+body {
+    background-color: var(--color-bg);
+}
+* {
+  outline: none;
+  -webkit-user-select: none; /* Safari */
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+i {
+    font-style: normal;
+    color: #555a60;
+}
+thead tr {
+    background-color: #1c2128;
+}
+.audioPlayer {
+    background: var(--color-bg-card);
+    padding: 24px;
+    border-radius: 12px;
+    max-width: var(--width-audioPlayer);
+    XXXbox-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+.glowOn {
+    box-shadow: 0px 0px 16px #FFF8;
+}
+/* Track-Info Styling */
+.track-info {
+    text-align: center;
+    margin-bottom: 5px;
+}
+.track-title {
+    margin: 0 0 -5px 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+.track-artist {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+/* Zeitleiste */
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+#timeline {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--color-grey-muted-full);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+#timeline::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-text);
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: transform 0.1s ease;
+}
+#timeline:hover::-webkit-slider-thumb {
+    background: var(--color-accent);
+    transform: scale(1.2);
+}
+.time-display {
+    display: flex;
+    justify-content: space-between; /* Zeiten links und rechts ausrichten */
+    font-size: 17px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+/* Controls (Unten zentriert) */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin-top: -30px;
+}
+.control-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+.control-btn:hover {
+    background-color: var(--color-grey-muted-full);
+}
+.control-btn svg {
+    width: 35px;
+    height: 35px;
+    fill: var(--color-text-muted);
+}
+.control-btn:hover svg {
+    fill: var(--color-text);
+}
+.control-btn.play-main {
+    background: var(--color-text);
+}
+.control-btn.play-main svg {
+    width: 24px;
+    height: 24px;
+    fill: #000;
+}
+.control-btn.play-main:hover {
+    transform: scale(1.06);
+    background: var(--color-accent);
+}
+.control-btn.play-main.stop-main:hover {
+    background-color: var(--color-bad);
+}
+div#trackList {
+    background-color: var(--color-bg);
+}
+table {
+    border-collapse: collapse;
+}
+tr {
+    border-bottom: 1px solid var(--color-bg-card);
+}
+#trackList table {
+    width: 100%;
+}
+#trackList td:first-child {
+}
+th, #trackList td, #translations td {
+    padding: 5px 2px 8px 10px;
+    cursor: pointer;
+    color: var(--color-text-muted);
+    text-align: left;
+    vertical-align: top;
+}
+tr.sub {
+    background-color: #1f252d;
+}
+table#translations {
+    margin-top: 30px;
+    border: 2px solid #1c2128;
+    border-radius: 4px;
+}
+#trackList td:last-child {
+    text-align: right;
+    padding-right: 10px;
+    width: 10%;
+    /*
+    font-family: monospace;
+    font-size: 110%;
+    */
+    font-variant-numeric: tabular-nums;
+}
+tr.on {
+    background-color: var(--color-hilite);
+}
+#trackList tr.on td {
+    color: var(--color-text);
+}
+div#loopButton {
+    position: absolute;
+    right: 27px;
+    top: 25px;
+    color: var(--color-grey-muted-full);
+    cursor: pointer;
+}
+div#loopButton.loopMode1 ,
+div#loopButton.loopMode2 {
+    /* Either LOOP_ONCE or LOOP_ALL tracks */
+    color: var(--color-text-muted);
+}
+div#loopButton .cardinality {
+    position: absolute;
+    top: 5px;
+    width: 100%;
+    font-weight: 700;
+    text-align: center;
+    font-size: 12px;
+}
+div#loopButton.loopMode0 .cardinality ,
+div#loopButton.loopMode2 .cardinality {
+    /* Either LOOP_NONE or LOOP_ALL tracks */
+    display: none;
+}
