@@ -19,6 +19,8 @@
 <!--  <audio id="custom-audio" src="" onended="beep"></audio>-->
   <audio id="custom-audio" src=""></audio>
 
+  <div id="helpModalButton" onclick="helpModal.open();">?</div>
+
   <div id="loopButton" onclick="audioPlayer.doClickLoopButton(this);">
     <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <!-- Top arrow/path moving right -->
@@ -71,7 +73,7 @@
 
   <h2>Overview</h2>
   <ul>
-    <li><strong>Format:</strong> <em>The Magic Flute</em> is a two-act <em>Singspiel</em>—a popular German-language theatrical form that blends sung musical numbers with spoken dialogue.</li>
+    <li><strong>Format:</strong> <em>The Magic Flute</em> is a two-act <em>Singspiel</em> - a popular German-language theatrical form that blends sung musical numbers with spoken dialogue.</li>
     <li><strong>Creators:</strong> Wolfgang Amadeus Mozart composed the music, while actor and impresario Emanuel Schikaneder wrote the libretto (dialog) and originated the comic role of Papageno.</li>
     <li><strong>Musical Range:</strong> The score spans an extraordinary variety of styles, pairing lighthearted folk songs with solemn hymns and the Queen of the Night’s famously demanding coloratura arias.</li>
     <li><strong>Fun Fact:</strong> The Magic Flute has been performed - nearly continuously - for 230+ years.</li>
@@ -82,10 +84,7 @@
     <li><strong>Popular Audience:</strong> Unlike Mozart’s Italian operas written for aristocratic courts, this production targeted middle- and working-class Viennese theatergoers with elaborate stage machinery and fairy-tale spectacle.</li>
     <li><strong>Masonic Influence:</strong> Both Mozart and Schikaneder were Freemasons, and the story incorporates Enlightenment ideals alongside Masonic symbols such as the number three, trials of initiation, and the triumph of light over darkness.</li>
     <li><strong>Final Triumph:</strong> The opera was an immediate commercial hit, running for hundreds of performances, though Mozart died just over two months after the premiere on December 5, 1791.</li>
-
-    <li><strong>K (Köchel) 620:</strong> Indicates that The Magic Flute was the 620th catalogued piece in Mozart's output—written in 1791, the final year of his life (his famous Requiem, his final work, is K. 626).
-
-
+    <li><strong>K (Köchel) 620:</strong> Mozart wrote hundreds of musical pieces, often without a name.<br/>The K number indicates that The Magic Flute was the 620th catalogued piece in Mozart's output - written in 1791, the final year of his life (his famous Requiem, his final work, is K. 626).</li>
   </ul>
   <h2>Plot Summary</h2>
   <ul>
@@ -94,12 +93,19 @@
     <li><strong>Shifting Loyalties:</strong> Upon reaching Sarastro’s temple, Tamino discovers that Sarastro is actually a wise, benevolent ruler protecting Pamina from her vengeful mother’s dark influence.</li>
     <li><strong>Trials and Resolution:</strong> Tamino and Pamina undergo trials of silence, fire, and water to achieve enlightenment and unite in love, while Papageno finds his ideal match in Papagena and the Queen of the Night is vanquished.</li>
   </ul>
+
+  <h2>Coloratura</h2>
+  <p>The Magic Flute is famous for its, <strong>coloratura</strong> - rapid, ornamental vocal acrobatics - is used sparingly as a dramatic weapon to set the Queen of the Night apart from every other character.</p>
+  <ul>
+    <li><strong>The Queen of the Night:</strong> She is the opera’s sole dramatic coloratura soprano, originally written for Mozart’s sister-in-law, Josepha Hofer, who was renowned for her extraordinary vocal agility and extreme upper range.</li>
+    <li><strong>"O zittre nicht, mein lieber Sohn" (Act I):</strong> Her first aria begins with mournful lyricism to win Tamino’s sympathy before erupting into sparkling, rapid runs that reveal her commanding power.</li>
+    <li><strong>"Der Hölle Rache kocht in meinem Herzen" (Act II):</strong> Her famous "vengeance aria" weaponizes razor-sharp staccato triplets and four piercing high Fs (F6) to convey pure fury and hysteria.</li>
+    <li><strong>Dramatic Contrast:</strong> While mortal and enlightened characters like Pamina, Tamino, and Sarastro sing in smoother, more grounded melodies, the Queen’s supernatural fireworks highlight her unbridled passion and manipulative nature.</li>
+  </ul>
+
 </div>
 
-
-
-
-
+<h2>Characters</h2>
 <table id="translations">
   <thead>
     <tr><th>Original</th><th>English</th><th>Notes</th></tr>
@@ -126,6 +132,19 @@
     <tr><td>Zwei Priester</td><td>Two priests</td><td>&nbsp;</td></tr>
   </tbody>
 </table>
+<br/>
+
+<div id="helpModalScrim" class="" onclick="helpModal.close();">&nbsp;</div>
+<div id="helpModal" class="" onclick="helpModal.close();">
+
+  <h2>User Interface</h2>
+  <ul>
+    <li><strong>Up / down keyboard arrows</strong> to go to previous / next track.</li>
+    <li><strong>Enter key</strong> to play / stop.</li>
+    <li><strong>Double click</strong> on tracks to play.</li>
+  </ul>
+  <button onclick="helpModal.close();">Got it.</button>
+</div>
 
 <br/>
 <br/>

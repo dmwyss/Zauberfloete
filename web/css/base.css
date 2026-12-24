@@ -39,6 +39,12 @@ h2 {
     font-size: 15pt;
     color: #EEE;
 }
+ul {
+    padding-left: 20px;
+}
+li {
+    margin-bottom: 8px;
+}
 strong {
     font-weight: normal;
     color: #EEE;
@@ -180,7 +186,7 @@ tr.sub {
     background-color: #1f252d;
 }
 table#translations {
-    margin-top: 30px;
+    margin-top: 15px;
     border: 2px solid #1c2128;
     border-radius: 4px;
 }
@@ -200,12 +206,24 @@ tr.on {
 #trackList tr.on td {
     color: var(--color-text);
 }
+div#helpModalButton ,
 div#loopButton {
     position: absolute;
     right: 27px;
     top: 25px;
     color: var(--color-grey-muted-full);
     cursor: pointer;
+}
+div#helpModalButton {
+    right: 71px;
+    font-size: 11pt;
+    color: silver;
+    border-radius: 50%;
+    border: 1.5px solid #b3b3b3;
+    width: 20px;
+    height: 20px;
+    line-height: 19px;
+    text-align: center;
 }
 div#loopButton.loopMode1 ,
 div#loopButton.loopMode2 {
@@ -227,4 +245,52 @@ div#loopButton.loopMode2 .cardinality {
 }
 #summary {
     width: 900px;
+}
+.poster {
+    width: 460px;
+    opacity: 0.6;
+}
+div#helpModal.float {
+    position: fixed;
+    top: 40px;
+    left: 20%;
+    background-color: #040508;
+    padding: 3px 20px 20px 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 25px black;
+    width: 600px;
+    cursor: pointer;
+    z-index: 1100;
+    background-image: url(../img/bgPoster.jpg);
+    background-repeat: no-repeat;
+    background-position-x: right;
+    background-size: contain;
+}
+div#helpModal button {
+    display: none;
+}
+div#helpModal.float button {
+    cursor: pointer;
+    position: relative;
+    left: 450px;
+    bottom: -4px;
+    display: block;
+    background-color: #1c2128;
+    border-radius: 5px;
+    border: 2px solid #DEF;
+    padding: 10px 20px;
+    color: white;
+}
+#helpModalScrim {
+    display: none;
+}
+#helpModalScrim.float {
+    display: block;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #0008;
+    z-index: 1000;
+    top: 0;
+    left: 0;
 }

@@ -94,6 +94,7 @@ function doOnLoad() {
     userPrefs.init();
     trackList.init().drawTable();
     audioPlayer.init();
+    helpModal.init();
 }
 function ting() {
     if (window.isBeepPlayed) {
@@ -137,8 +138,6 @@ function togglePlay() {
 const audioPlayer = {
     sFileUrlBase: "audio/",
     init: function() {
-
-debugger;
         let trCurrent = null;
         if ((typeof userPrefs.data.iLoopMode === "undefined") || (userPrefs.data.iLoopMode === null)) {
             userPrefs.set("iLoopMode", 2);
@@ -289,5 +288,22 @@ const userPrefs = {
     set: function(sAttr, vSetting) {
         this.data[sAttr] = vSetting;
         localStorageManager.set("localStoreAudioImpl", this.data);
+    }
+}
+const helpModal = {
+    ui: null,
+    uiScrim: null,
+    init: function() {
+        this.ui = document.querySelector("#helpModal");
+        this.uiScrim = document.querySelector("#helpModalScrim");
+    },
+    open: function() {
+debugger;
+        this.ui.classList.add("float");
+        this.uiScrim.classList.add("float");
+    },
+    close: function() {
+        this.ui.classList.remove("float");
+        this.uiScrim.classList.remove("float");
     }
 }
